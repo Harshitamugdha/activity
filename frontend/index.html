@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CampusPulse — Student Command Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="noise"></div>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Real-life College Workflow</p>
+        <h1>CampusPulse Student Operations Center</h1>
+        <p>
+          A high-energy front-end dashboard for admissions teams and student
+          success managers. Add students, track risk alerts, and monitor live
+          engagement.
+        </p>
+      </div>
+      <div class="hero-kpis">
+        <article>
+          <h2 id="kpi-total">0</h2>
+          <p>Total Students</p>
+        </article>
+        <article>
+          <h2 id="kpi-risk">0</h2>
+          <p>At-Risk Alerts</p>
+        </article>
+        <article>
+          <h2 id="kpi-active">0%</h2>
+          <p>Active This Week</p>
+        </article>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="glass form-panel">
+        <h3>Quick Enrollment</h3>
+        <form id="student-form">
+          <label>
+            Student Name
+            <input required type="text" id="name" placeholder="Riya Sharma" />
+          </label>
+          <label>
+            Age
+            <input required type="number" id="age" min="16" max="80" />
+          </label>
+          <label>
+            Course
+            <select id="course">
+              <option>Btech</option>
+              <option>BBA</option>
+              <option>MBA</option>
+              <option>Design</option>
+              <option>Data Science</option>
+            </select>
+          </label>
+          <label>
+            Attendance %
+            <input type="range" id="attendance" min="20" max="100" value="85" />
+            <span id="attendance-value">85%</span>
+          </label>
+          <button type="submit">Enroll Student</button>
+        </form>
+      </section>
+
+      <section class="glass list-panel">
+        <div class="panel-title">
+          <h3>Live Student Feed</h3>
+          <input id="search" placeholder="Search by name or course" />
+        </div>
+        <div id="student-list" class="student-list"></div>
+      </section>
+
+      <section class="glass insights-panel">
+        <h3>Action Board</h3>
+        <ul id="action-board"></ul>
+      </section>
+    </main>
+
+    <template id="student-card-template">
+      <article class="student-card">
+        <div>
+          <h4 class="student-name"></h4>
+          <p class="student-meta"></p>
+        </div>
+        <div class="badge-group">
+          <span class="badge attendance"></span>
+          <button class="ghost-btn">Resolve</button>
+        </div>
+      </article>
+    </template>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
